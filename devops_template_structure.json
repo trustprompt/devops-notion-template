@@ -1,0 +1,428 @@
+{
+  "AWS": {
+    "description": "Amazon Web Services - Cloud computing platform",
+    "icon": "☁️",
+    "services": [
+      {
+        "name": "EC2 (Elastic Compute Cloud)",
+        "icon": "🖥️",
+        "description": "Virtual servers in the cloud",
+        "key_features": [
+          "Resizable compute capacity",
+          "Multiple instance types (t2.micro for free tier)",
+          "Integration with Auto Scaling and Load Balancing",
+          "Supports various AMIs (Amazon Machine Images)"
+        ],
+        "installation_steps": [
+          "1. Log in to AWS Management Console",
+          "2. Navigate to EC2 Dashboard",
+          "3. Click 'Launch Instance'",
+          "4. Choose AMI (Amazon Linux, Ubuntu, Windows)",
+          "5. Select instance type (t2.micro for free tier)",
+          "6. Configure key pair for SSH access",
+          "7. Set up security groups (SSH port 22, HTTP port 80)",
+          "8. Launch and connect to your instance"
+        ],
+        "use_cases": [
+          "Web hosting",
+          "Application servers",
+          "Development environments"
+        ]
+      },
+      {
+        "name": "S3 (Simple Storage Service)",
+        "icon": "🪣",
+        "description": "Object storage service with high scalability",
+        "key_features": [
+          "Unlimited storage capacity",
+          "99.999999999% (11 9's) durability",
+          "Versioning and lifecycle management",
+          "Access control via IAM policies and bucket policies"
+        ],
+        "installation_steps": [
+          "1. Open S3 console in AWS Management Console",
+          "2. Click 'Create bucket'",
+          "3. Enter unique bucket name",
+          "4. Select AWS region",
+          "5. Configure versioning, logging, and tags",
+          "6. Set bucket permissions (public/private)",
+          "7. Upload objects using console or AWS CLI"
+        ],
+        "use_cases": [
+          "Data backup",
+          "Static website hosting",
+          "Data lakes"
+        ]
+      },
+      {
+        "name": "Lambda",
+        "icon": "⚡",
+        "description": "Serverless compute service",
+        "key_features": [
+          "Run code without managing servers",
+          "Event-driven execution",
+          "Pay-per-use pricing model",
+          "Supports Python, Node.js, Java, Go, .NET"
+        ],
+        "installation_steps": [
+          "1. Navigate to AWS Lambda console",
+          "2. Click 'Create Function'",
+          "3. Choose 'Author from scratch'",
+          "4. Enter function name",
+          "5. Select runtime (Python 3.11, Node.js, etc.)",
+          "6. Configure execution role and permissions",
+          "7. Write function code in browser IDE",
+          "8. Test function with sample events",
+          "9. Configure triggers (S3, API Gateway, SNS)"
+        ],
+        "use_cases": [
+          "API backends",
+          "Data processing",
+          "Automation tasks"
+        ]
+      },
+      {
+        "name": "RDS (Relational Database Service)",
+        "icon": "🗄️",
+        "description": "Managed relational database service",
+        "key_features": [
+          "Supports PostgreSQL, MySQL, MariaDB, Oracle, SQL Server",
+          "Automated backups and snapshots",
+          "Multi-AZ deployments for high availability",
+          "Read replicas for scalability"
+        ],
+        "installation_steps": [
+          "1. Open RDS console",
+          "2. Click 'Create database'",
+          "3. Select database engine",
+          "4. Choose deployment option (Single-AZ or Multi-AZ)",
+          "5. Configure instance specifications",
+          "6. Set database credentials",
+          "7. Configure VPC and security groups",
+          "8. Enable automated backups",
+          "9. Launch database instance"
+        ],
+        "use_cases": [
+          "Production databases",
+          "SaaS applications",
+          "E-commerce platforms"
+        ]
+      },
+      {
+        "name": "DynamoDB",
+        "icon": "📊",
+        "description": "Serverless NoSQL database",
+        "key_features": [
+          "Key-value and document data models",
+          "Single-digit millisecond performance",
+          "Built-in security and backup",
+          "Auto-scaling capabilities"
+        ],
+        "installation_steps": [
+          "1. Navigate to DynamoDB console",
+          "2. Click 'Create table'",
+          "3. Enter table name",
+          "4. Define primary key (partition key and sort key)",
+          "5. Configure read/write capacity mode",
+          "6. Enable encryption and point-in-time recovery",
+          "7. Create table and start adding items"
+        ],
+        "use_cases": [
+          "Gaming leaderboards",
+          "IoT data storage",
+          "Mobile backends"
+        ]
+      },
+      {
+        "name": "SQS (Simple Queue Service)",
+        "icon": "📬",
+        "description": "Managed message queuing service",
+        "key_features": [
+          "Fully managed message queuing",
+          "Standard and FIFO queues",
+          "Unlimited throughput",
+          "Message retention up to 14 days"
+        ],
+        "installation_steps": [
+          "1. Open SQS console",
+          "2. Click 'Create queue'",
+          "3. Choose queue type (Standard or FIFO)",
+          "4. Configure queue settings",
+          "5. Set up access policies",
+          "6. Create queue and get queue URL",
+          "7. Send and receive messages via SDK"
+        ],
+        "use_cases": [
+          "Microservices decoupling",
+          "Batch processing",
+          "Order processing"
+        ]
+      },
+      {
+        "name": "SNS (Simple Notification Service)",
+        "icon": "🔔",
+        "description": "Pub/sub messaging service",
+        "key_features": [
+          "Push notifications to multiple subscribers",
+          "Support for SMS, email, HTTP endpoints",
+          "Topic-based message filtering",
+          "Message fanout to multiple services"
+        ],
+        "installation_steps": [
+          "1. Navigate to SNS console",
+          "2. Create topic (Standard or FIFO)",
+          "3. Configure topic settings",
+          "4. Create subscriptions (email, SMS, Lambda)",
+          "5. Publish messages to topic",
+          "6. Monitor delivery status"
+        ],
+        "use_cases": [
+          "Application alerts",
+          "System notifications",
+          "Fan-out architectures"
+        ]
+      },
+      {
+        "name": "CloudFront",
+        "icon": "🌐",
+        "description": "Content Delivery Network (CDN)",
+        "key_features": [
+          "Global edge network",
+          "DDoS protection",
+          "SSL/TLS encryption",
+          "Real-time metrics and logging"
+        ],
+        "installation_steps": [
+          "1. Open CloudFront console",
+          "2. Click 'Create distribution'",
+          "3. Choose origin (S3, EC2, Load Balancer)",
+          "4. Configure cache behaviors",
+          "5. Set up SSL certificate",
+          "6. Configure geo-restrictions if needed",
+          "7. Create distribution and get domain name"
+        ],
+        "use_cases": [
+          "Website acceleration",
+          "Video streaming",
+          "API acceleration"
+        ]
+      }
+    ]
+  },
+  "Terraform": {
+    "description": "Infrastructure as Code (IaC) tool",
+    "icon": "🏗️",
+    "key_features": [
+      "Declarative configuration language (HCL)",
+      "Multi-cloud support (AWS, Azure, GCP)",
+      "State management",
+      "Resource dependency management",
+      "Modular and reusable code"
+    ],
+    "installation": {
+      "windows": [
+        "Using Chocolatey: choco install terraform",
+        "Manual: Download from hashicorp.com",
+        "Extract to C:\\terraform",
+        "Add to system PATH",
+        "Verify: terraform -v"
+      ],
+      "linux": [
+        "Download binary: wget https://releases.hashicorp.com/terraform/[version]/terraform_[version]_linux_amd64.zip",
+        "Unzip: unzip terraform_*_linux_amd64.zip",
+        "Move to bin: sudo mv terraform /usr/local/bin/",
+        "Verify: terraform -v"
+      ],
+      "macos": [
+        "Using Homebrew: brew install terraform",
+        "Verify: terraform -v"
+      ]
+    },
+    "basic_commands": [
+      "terraform init - Initialize working directory",
+      "terraform plan - Preview changes",
+      "terraform apply - Apply changes",
+      "terraform destroy - Destroy infrastructure",
+      "terraform validate - Validate configuration",
+      "terraform fmt - Format configuration files"
+    ],
+    "example_code": "# Example Terraform configuration for AWS EC2\nprovider \"aws\" {\n  region = \"us-east-1\"\n}\n\nresource \"aws_instance\" \"web_server\" {\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t2.micro\"\n\n  tags = {\n    Name = \"WebServer\"\n    Environment = \"Production\"\n  }\n}"
+  },
+  "Kubernetes": {
+    "description": "Container orchestration platform",
+    "icon": "☸️",
+    "key_features": [
+      "Automated deployment and scaling",
+      "Self-healing capabilities",
+      "Service discovery and load balancing",
+      "Secret and configuration management",
+      "Horizontal scaling"
+    ],
+    "installation": {
+      "kubeadm": [
+        "1. Install container runtime (containerd, CRI-O)",
+        "2. Add Kubernetes repository",
+        "3. Install kubeadm, kubelet, kubectl",
+        "4. Initialize control plane: kubeadm init",
+        "5. Configure kubectl",
+        "6. Install network plugin (Calico, Flannel)",
+        "7. Join worker nodes to cluster"
+      ],
+      "minikube": [
+        "1. Install minikube",
+        "2. Start cluster: minikube start",
+        "3. Verify: kubectl cluster-info"
+      ]
+    },
+    "core_concepts": [
+      "Pod - Smallest deployable unit",
+      "Service - Expose applications",
+      "Deployment - Manage pod replicas",
+      "Namespace - Virtual cluster",
+      "ConfigMap - Configuration data",
+      "Secret - Sensitive data",
+      "Volume - Persistent storage"
+    ],
+    "basic_commands": [
+      "kubectl get pods - List pods",
+      "kubectl create deployment - Create deployment",
+      "kubectl expose - Create service",
+      "kubectl scale - Scale deployment",
+      "kubectl logs - View logs",
+      "kubectl exec - Execute command in pod",
+      "kubectl apply -f file.yaml - Apply configuration"
+    ]
+  },
+  "Linux": {
+    "description": "Open-source operating system",
+    "icon": "🐧",
+    "key_topics": [
+      {
+        "name": "File System Navigation",
+        "commands": [
+          "ls - List directory contents",
+          "cd - Change directory",
+          "pwd - Print working directory",
+          "mkdir - Create directory",
+          "rm - Remove files/directories",
+          "cp - Copy files",
+          "mv - Move/rename files"
+        ]
+      },
+      {
+        "name": "User and Permissions",
+        "commands": [
+          "chmod - Change file permissions",
+          "chown - Change file owner",
+          "sudo - Execute with elevated privileges",
+          "useradd - Add user",
+          "passwd - Change password"
+        ]
+      },
+      {
+        "name": "Process Management",
+        "commands": [
+          "ps - List processes",
+          "top - Monitor system resources",
+          "kill - Terminate process",
+          "systemctl - Manage services",
+          "journalctl - View system logs"
+        ]
+      },
+      {
+        "name": "Package Management",
+        "ubuntu_debian": [
+          "apt update - Update package list",
+          "apt install - Install package",
+          "apt remove - Remove package",
+          "apt upgrade - Upgrade packages"
+        ],
+        "rhel_centos": [
+          "yum update - Update packages",
+          "yum install - Install package",
+          "yum remove - Remove package"
+        ]
+      }
+    ]
+  },
+  "Git_GitHub": {
+    "description": "Version control system and collaboration platform",
+    "icon": "🔀",
+    "git_basics": [
+      "git init - Initialize repository",
+      "git clone - Clone repository",
+      "git add - Stage changes",
+      "git commit - Commit changes",
+      "git push - Push to remote",
+      "git pull - Pull from remote",
+      "git branch - Manage branches",
+      "git merge - Merge branches",
+      "git status - Check status",
+      "git log - View commit history"
+    ],
+    "github_features": [
+      "Pull Requests - Code review workflow",
+      "Issues - Track bugs and features",
+      "Actions - CI/CD automation",
+      "Projects - Project management",
+      "GitHub Pages - Host static websites",
+      "Releases - Version management"
+    ],
+    "workflow": [
+      "1. Clone repository",
+      "2. Create feature branch",
+      "3. Make changes and commit",
+      "4. Push to remote",
+      "5. Create pull request",
+      "6. Code review",
+      "7. Merge to main branch"
+    ]
+  },
+  "Docker_Podman": {
+    "description": "Container platforms",
+    "icon": "🐳",
+    "docker": {
+      "installation": {
+        "windows": [
+          "Download Docker Desktop",
+          "Install with WSL 2 backend",
+          "Verify: docker --version"
+        ],
+        "linux": [
+          "sudo apt update",
+          "sudo apt install docker-ce docker-ce-cli containerd.io",
+          "sudo systemctl start docker",
+          "sudo docker run hello-world"
+        ]
+      },
+      "basic_commands": [
+        "docker build - Build image",
+        "docker run - Run container",
+        "docker ps - List containers",
+        "docker images - List images",
+        "docker pull - Pull image",
+        "docker push - Push image",
+        "docker stop - Stop container",
+        "docker rm - Remove container",
+        "docker exec - Execute command in container"
+      ],
+      "dockerfile_example": "FROM ubuntu:20.04\nRUN apt update && apt install -y nginx\nCOPY index.html /var/www/html/\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]"
+    },
+    "podman": {
+      "description": "Daemonless container engine",
+      "key_features": [
+        "Rootless containers",
+        "Docker-compatible commands",
+        "No daemon required",
+        "Built-in security features"
+      ],
+      "basic_commands": [
+        "podman build - Build image",
+        "podman run - Run container",
+        "podman ps - List containers",
+        "podman images - List images",
+        "podman pod - Manage pods"
+      ]
+    }
+  }
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Documentation Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>DevOps Hub</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">×</button>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="#" onclick="showPage('home')" class="nav-link active">🏠 Home</a></li>
+            <li><a href="#" onclick="showPage('aws')" class="nav-link">☁️ AWS</a></li>
+            <li><a href="#" onclick="showPage('terraform')" class="nav-link">🏗️ Terraform</a></li>
+            <li><a href="#" onclick="showPage('kubernetes')" class="nav-link">☸️ Kubernetes</a></li>
+            <li><a href="#" onclick="showPage('linux')" class="nav-link">🐧 Linux</a></li>
+            <li><a href="#" onclick="showPage('git')" class="nav-link">🔀 Git/GitHub</a></li>
+            <li><a href="#" onclick="showPage('docker')" class="nav-link">🐳 Docker/Podman</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb" id="breadcrumb">
+            <span class="breadcrumb-item">Home</span>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer">
+            <input type="text" class="search-input" placeholder="Search documentation..." id="searchInput">
+        </div>
+
+        <!-- Home Page -->
+        <div class="page" id="home-page">
+            <div class="hero-section">
+                <h1 class="hero-title">DevOps Documentation Hub</h1>
+                <p class="hero-subtitle">Complete documentation and guides for DevOps technologies and tools</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card" onclick="showPage('aws')" style="border-left: 4px solid #FF9900;">
+                    <div class="tech-icon">☁️</div>
+                    <div class="tech-content">
+                        <h3>Amazon Web Services</h3>
+                        <p>Cloud computing platform with comprehensive services documentation</p>
+                        <div class="tech-services">EC2 • S3 • Lambda • RDS • DynamoDB • SQS • SNS • CloudFront</div>
+                    </div>
+                </div>
+                
+                <div class="tech-card" onclick="showPage('terraform')" style="border-left: 4px solid #7B42BC;">
+                    <div class="tech-icon">🏗️</div>
+                    <div class="tech-content">
+                        <h3>Terraform</h3>
+                        <p>Infrastructure as Code tool for multi-cloud deployments</p>
+                        <div class="tech-services">HCL • State Management • Multi-cloud • Modules</div>
+                    </div>
+                </div>
+                
+                <div class="tech-card" onclick="showPage('kubernetes')" style="border-left: 4px solid #326CE5;">
+                    <div class="tech-icon">☸️</div>
+                    <div class="tech-content">
+                        <h3>Kubernetes</h3>
+                        <p>Container orchestration platform for scalable applications</p>
+                        <div class="tech-services">Pods • Services • Deployments • Namespaces</div>
+                    </div>
+                </div>
+                
+                <div class="tech-card" onclick="showPage('linux')" style="border-left: 4px solid #FCC624;">
+                    <div class="tech-icon">🐧</div>
+                    <div class="tech-content">
+                        <h3>Linux</h3>
+                        <p>Open-source operating system fundamentals and commands</p>
+                        <div class="tech-services">File System • Permissions • Processes • Package Management</div>
+                    </div>
+                </div>
+                
+                <div class="tech-card" onclick="showPage('git')" style="border-left: 4px solid #F05032;">
+                    <div class="tech-icon">🔀</div>
+                    <div class="tech-content">
+                        <h3>Git &amp; GitHub</h3>
+                        <p>Version control and collaboration workflows</p>
+                        <div class="tech-services">Repositories • Branches • Pull Requests • CI/CD</div>
+                    </div>
+                </div>
+                
+                <div class="tech-card" onclick="showPage('docker')" style="border-left: 4px solid #2496ED;">
+                    <div class="tech-icon">🐳</div>
+                    <div class="tech-content">
+                        <h3>Docker &amp; Podman</h3>
+                        <p>Container platforms for application deployment</p>
+                        <div class="tech-services">Images • Containers • Dockerfiles • Registries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AWS Page -->
+        <div class="page" id="aws-page" style="display: none;">
+            <div class="page-header">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1754676382/pplx_project_search_images/06bebdf4e8938007ab82373a45b1b358a2491f68.png" alt="AWS Logo" class="service-logo">
+                <div>
+                    <h1>Amazon Web Services</h1>
+                    <p class="page-description">Amazon Web Services (AWS) is a comprehensive cloud computing platform that provides on-demand cloud computing services including computing power, database storage, and content delivery.</p>
+                </div>
+            </div>
+            
+            <div class="services-grid" id="awsServicesGrid">
+                <!-- AWS Services will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Terraform Page -->
+        <div class="page" id="terraform-page" style="display: none;">
+            <div class="page-header">
+                <div class="service-icon">🏗️</div>
+                <div>
+                    <h1>Terraform</h1>
+                    <p class="page-description">Infrastructure as Code (IaC) tool that allows you to define and provision infrastructure using declarative configuration files.</p>
+                </div>
+            </div>
+            
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab-button active" onclick="showTab('terraform', 'installation')">Installation</button>
+                    <button class="tab-button" onclick="showTab('terraform', 'commands')">Commands</button>
+                    <button class="tab-button" onclick="showTab('terraform', 'example')">Example Code</button>
+                </div>
+                
+                <div class="tab-content">
+                    <div class="tab-pane active" id="terraform-installation">
+                        <div class="installation-section">
+                            <h3>🪟 Windows Installation</h3>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>PowerShell</span>
+                                    <button class="copy-btn" onclick="copyToClipboard(this)">📋</button>
+                                </div>
+                                <pre><code># Using Chocolatey
+choco install terraform
+
+# Verify installation
+terraform -v</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="installation-section">
+                            <h3>🐧 Linux Installation</h3>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>Bash</span>
+                                    <button class="copy-btn" onclick="copyToClipboard(this)">📋</button>
+                                </div>
+                                <pre><code># Download and install
+wget https://releases.hashicorp.com/terraform/[version]/terraform_[version]_linux_amd64.zip
+unzip terraform_*_linux_amd64.zip
+sudo mv terraform /usr/local/bin/
+terraform -v</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="installation-section">
+                            <h3>🍎 macOS Installation</h3>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>Homebrew</span>
+                                    <button class="copy-btn" onclick="copyToClipboard(this)">📋</button>
+                                </div>
+                                <pre><code># Using Homebrew
+brew install terraform
+
+# Verify installation
+terraform -v</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="terraform-commands">
+                        <div class="commands-grid">
+                            <div class="command-card">
+                                <code class="command">terraform init</code>
+                                <p>Initialize working directory</p>
+                            </div>
+                            <div class="command-card">
+                                <code class="command">terraform plan</code>
+                                <p>Preview changes</p>
+                            </div>
+                            <div class="command-card">
+                                <code class="command">terraform apply</code>
+                                <p>Apply changes</p>
+                            </div>
+                            <div class="command-card">
+                                <code class="command">terraform destroy</code>
+                                <p>Destroy infrastructure</p>
+                            </div>
+                            <div class="command-card">
+                                <code class="command">terraform validate</code>
+                                <p>Validate configuration</p>
+                            </div>
+                            <div class="command-card">
+                                <code class="command">terraform fmt</code>
+                                <p>Format configuration files</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="terraform-example">
+                        <h3>Example AWS EC2 Configuration</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>main.tf</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this)">📋</button>
+                            </div>
+                            <pre><code># Example Terraform configuration for AWS EC2
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "web_server" {
+  ami           = "ami-0c55b159cbfafe1f0"
+  instance_type = "t2.micro"
+  
+  tags = {
+    Name        = "WebServer"
+    Environment = "Production"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kubernetes Page -->
+        <div class="page" id="kubernetes-page" style="display: none;">
+            <div class="page-header">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1754832804/pplx_project_search_images/209271b40fce83ce1a4a7a7dbe741041dc4bc999.png" alt="Kubernetes Logo" class="service-logo">
+                <div>
+                    <h1>Kubernetes</h1>
+                    <p class="page-description">Container orchestration platform that automates deployment, scaling, and management of containerized applications.</p>
+                </div>
+            </div>
+            
+            <div class="content-sections">
+                <div class="section">
+                    <h2>🚀 Key Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">Automated deployment and scaling</div>
+                        <div class="feature-card">Self-healing capabilities</div>
+                        <div class="feature-card">Service discovery and load balancing</div>
+                        <div class="feature-card">Secret and configuration management</div>
+                        <div class="feature-card">Horizontal scaling</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>📦 Core Concepts</h2>
+                    <div class="concepts-grid" id="k8sConcepts">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>⚡ Basic Commands</h2>
+                    <div class="commands-list">
+                        <div class="command-item">
+                            <code>kubectl get pods</code>
+                            <span>List pods</span>
+                        </div>
+                        <div class="command-item">
+                            <code>kubectl create deployment</code>
+                            <span>Create deployment</span>
+                        </div>
+                        <div class="command-item">
+                            <code>kubectl expose</code>
+                            <span>Create service</span>
+                        </div>
+                        <div class="command-item">
+                            <code>kubectl scale</code>
+                            <span>Scale deployment</span>
+                        </div>
+                        <div class="command-item">
+                            <code>kubectl logs</code>
+                            <span>View logs</span>
+                        </div>
+                        <div class="command-item">
+                            <code>kubectl apply -f file.yaml</code>
+                            <span>Apply configuration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linux Page -->
+        <div class="page" id="linux-page" style="display: none;">
+            <div class="page-header">
+                <div class="service-icon">🐧</div>
+                <div>
+                    <h1>Linux</h1>
+                    <p class="page-description">Open-source operating system with powerful command-line tools for system administration and development.</p>
+                </div>
+            </div>
+            
+            <div class="linux-sections" id="linuxSections">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Git/GitHub Page -->
+        <div class="page" id="git-page" style="display: none;">
+            <div class="page-header">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1760464615/pplx_project_search_images/b39446e1216db4d889e04adcd15b2f31d09d11e1.png" alt="GitHub Logo" class="service-logo">
+                <div>
+                    <h1>Git &amp; GitHub</h1>
+                    <p class="page-description">Version control system and collaboration platform for managing code and project workflows.</p>
+                </div>
+            </div>
+            
+            <div class="git-container">
+                <div class="git-section">
+                    <h2>🔧 Git Commands</h2>
+                    <div class="commands-list">
+                        <div class="command-item">
+                            <code>git init</code>
+                            <span>Initialize repository</span>
+                        </div>
+                        <div class="command-item">
+                            <code>git clone</code>
+                            <span>Clone repository</span>
+                        </div>
+                        <div class="command-item">
+                            <code>git add</code>
+                            <span>Stage changes</span>
+                        </div>
+                        <div class="command-item">
+                            <code>git commit</code>
+                            <span>Commit changes</span>
+                        </div>
+                        <div class="command-item">
+                            <code>git push</code>
+                            <span>Push to remote</span>
+                        </div>
+                        <div class="command-item">
+                            <code>git pull</code>
+                            <span>Pull from remote</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="git-section">
+                    <h2>🐙 GitHub Features</h2>
+                    <div class="features-list">
+                        <div class="feature-item">Pull Requests - Code review workflow</div>
+                        <div class="feature-item">Issues - Track bugs and features</div>
+                        <div class="feature-item">Actions - CI/CD automation</div>
+                        <div class="feature-item">Projects - Project management</div>
+                        <div class="feature-item">GitHub Pages - Host static websites</div>
+                        <div class="feature-item">Releases - Version management</div>
+                    </div>
+                </div>
+                
+                <div class="workflow-section">
+                    <h2>🔄 Typical Workflow</h2>
+                    <div class="workflow-steps">
+                        <div class="workflow-step">1. Clone repository</div>
+                        <div class="workflow-step">2. Create feature branch</div>
+                        <div class="workflow-step">3. Make changes and commit</div>
+                        <div class="workflow-step">4. Push to remote</div>
+                        <div class="workflow-step">5. Create pull request</div>
+                        <div class="workflow-step">6. Code review</div>
+                        <div class="workflow-step">7. Merge to main branch</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Docker/Podman Page -->
+        <div class="page" id="docker-page" style="display: none;">
+            <div class="page-header">
+                <div class="service-icon">🐳</div>
+                <div>
+                    <h1>Docker &amp; Podman</h1>
+                    <p class="page-description">Container platforms for packaging and deploying applications with their dependencies.</p>
+                </div>
+            </div>
+            
+            <div class="docker-container">
+                <div class="docker-section">
+                    <h2>🐳 Docker</h2>
+                    <div class="subsection">
+                        <h3>Installation</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Linux Installation</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this)">📋</button>
+                            </div>
+                            <pre><code>sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io
+sudo systemctl start docker
+sudo docker run hello-world</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Basic Commands</h3>
+                        <div class="commands-list">
+                            <div class="command-item">
+                                <code>docker build</code>
+                                <span>Build image</span>
+                            </div>
+                            <div class="command-item">
+                                <code>docker run</code>
+                                <span>Run container</span>
+                            </div>
+                            <div class="command-item">
+                                <code>docker ps</code>
+                                <span>List containers</span>
+                            </div>
+                            <div class="command-item">
+                                <code>docker images</code>
+                                <span>List images</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Example Dockerfile</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Dockerfile</span>
+                                <button class="copy-btn" onclick="copyToClipboard(this)">📋</button>
+                            </div>
+                            <pre><code>FROM ubuntu:20.04
+RUN apt update &amp;&amp; apt install -y nginx
+COPY index.html /var/www/html/
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="docker-section">
+                    <h2>🚀 Podman</h2>
+                    <p><strong>Daemonless container engine</strong></p>
+                    <div class="features-list">
+                        <div class="feature-item">Rootless containers</div>
+                        <div class="feature-item">Docker-compatible commands</div>
+                        <div class="feature-item">No daemon required</div>
+                        <div class="feature-item">Built-in security features</div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Basic Commands</h3>
+                        <div class="commands-list">
+                            <div class="command-item">
+                                <code>podman build</code>
+                                <span>Build image</span>
+                            </div>
+                            <div class="command-item">
+                                <code>podman run</code>
+                                <span>Run container</span>
+                            </div>
+                            <div class="command-item">
+                                <code>podman ps</code>
+                                <span>List containers</span>
+                            </div>
+                            <div class="command-item">
+                                <code>podman pod</code>
+                                <span>Manage pods</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Detail Modal -->
+        <div class="modal" id="serviceModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle"></h2>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Service details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
